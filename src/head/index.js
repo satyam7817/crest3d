@@ -1,4 +1,5 @@
 import {fittedHeadScale} from './scale.js'
+import tables from '../epic/tables.js'
 import {mirrorVertex,motionMirror} from './symmetry.js'
 import {surfaceCoordinate} from '../epic/bind.js'
 import {migrateEye} from './eye-migration.js'
@@ -416,7 +417,8 @@ export async function loadHead(data,options={}){
     registerPreset(db,id,identity(settings),delta,listing.markers(settings).map(m=>m.vertex))
   }
   options.onProgress?.(1)
-  return {controls,presets,nativePresets,expressions,expressionPresets,teethControls,lashes,rawControls:db.raw,mappedExpressions:db.mappedExpressions,reliefCount:db.reliefCount??0,
+  const mappedExpressions=import.meta.env?.HUMANOIT_PROFILE_ONLY?db.mappedExpressions:tables['rig/mapping.json']
+  return {controls,presets,nativePresets,expressions,expressionPresets,teethControls,lashes,rawControls:db.raw,mappedExpressions,reliefCount:db.reliefCount??0,
     precisionOffset:precision.offset,facePreview,
     ...(db.dentalPins&&{migrateDental,dentalPins:db.dentalPins.flat()}),
     ...(db.eyeRings&&{migrateEye}),

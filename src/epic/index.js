@@ -6,6 +6,7 @@ import {fitSections} from '../survey/sections.js'
 import {applySurveyCorrection} from "../survey/correct.js"
 import {createExtremities} from '../extremities/index.js'
 import {attachSoles,fittedSoles} from './soles.js'
+import {rigSupport} from './exports.js'
 import {applyLowerLeg,finishKnees,shapeCalves} from '../extremities/lower-leg.js'
 import {footResidualRevision} from '../extremities/foot-residual.js'
 import {controlsFor} from '../extremities/controls.js'
@@ -40,6 +41,8 @@ export async function loadEpic(options={}){
   if(display)display.topology=topology(data.vertexCount,display.triangles)
   attachSoles(data,display)
   data.poseSkin=poseSkin
+  data.rigSupport=rigSupport
+  data.uvTiles=['Face','Body']
   const fitter=createShape(data),pose=stanceSolver(data,createPoser(data)),refine=createSculptor(data),clean=createBindCleanup(data)
   const {ranges,controls,rangeTable}=createRanges(data,fitter)
   const digits=createExtremities(data)

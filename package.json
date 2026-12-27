@@ -37,6 +37,8 @@
     "test:export": "node scripts/qa/exports.mjs",
     "test:web": "node scripts/qa/browser-start.mjs",
     "test:workspace": "node scripts/qa/workspace.mjs",
+    "test:vitest": "vitest run",
+    "test:watch": "vitest",
     "setup:cloth": "sh scripts/cloth-bake/setup.sh"
   },
   "dependencies": {
@@ -68,6 +70,7 @@
     "playwright-core": "1.66.0",
     "rollup": "4.70.2",
     "vite": "7.3.8",
+    "vitest": "^5.1.2",
     "ws": "8.23.2"
   }
 }

@@ -1,3 +1,4 @@
+import {fittedHeight} from '../character/global-scale.js'
 import {previewFiberCulling} from '../portrait/fiber-culling.js'
 import {suspendFiberInspection} from '../portrait/fiber-contact.js'
 import {suspendSkinInspection} from '../skin/motion.js'
@@ -375,7 +376,7 @@ export async function createStage(host,body,{panOnDrag=false,safeGraphics=false,
     other.surface.keyDisk.update(keyDiskScale(light.activeKey,appearance?.keyDiameter),light.activeKey)
     const shadow=createFloor(renderer,scene)
     const topology=createWire(body,other.mesh)
-    const next={figure:other,model,look,floor:shadow,wire:topology,caption,stature:model.values[body.engine==='epic'?0:'height']}
+    const next={figure:other,model,look,floor:shadow,wire:topology,caption,stature:fittedHeight(body,model)}
     syncComparisonPipeline(next,appearance??look,pipeline??resolvePipeline(look,pipelineDraft))
     if(!graphics?.safe&&!graphics?.blocked)shadow.refresh(other.geometry)
     shadow.surface.uniforms.deep.value=floor.surface.uniforms.deep.value

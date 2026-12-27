@@ -1,3 +1,4 @@
+import {bodyFrameScore} from '../character/body-controls.js'
 import {updateAnimeUniforms} from './anime-lighting.js'
 import {updateSkinHighlights} from '../skin/material.js'
 import {resolvePipeline} from './preview-pipelines.js'
@@ -273,7 +274,7 @@ export async function createFigure(body) {
     mesh.material=sculpt?clay:surface.material
     if(sculpt)plainClay(look)
     const mode=look.shade==='rig'?'clay':look.shade
-    const frame=body.engine==='epic'?-m.values[28]*.5:m.values.frame*.01
+    const frame=bodyFrameScore(body,m)
     const covered=look.showHair===false||dressed&&look.head&&look.head!=='none'
     const options=portrait&&{...look,mode,frame,hair:covered?'none':look.hair,skin:new T.Color(look.skin),hairColor:new T.Color(look.hairColor)}
     const dirty=portrait?.update(m,options)

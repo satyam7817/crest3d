@@ -1,6 +1,6 @@
 import {z} from 'zod'
 import {boneNameIds} from '../rig/bone-names.js'
-import {valid,validAsset,extensions} from '../platform/project-file.js'
+import {valid,validAsset,extensions} from '../platform/project-file.ts'
 
 // All names are single path components in the editor's Projects folder.
 const project=z.string().max(255).refine(valid)

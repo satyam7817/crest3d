@@ -1,5 +1,5 @@
 import {z} from 'zod'
-import {validAsset} from '../platform/project-file.js'
+import {validAsset} from '../platform/project-file.ts'
 import {animeFields,realisticFields} from '../studio/preview-fields.js'
 
 // Keep the MCP limits and labels in sync with the viewport without bundling

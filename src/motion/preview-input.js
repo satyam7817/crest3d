@@ -83,6 +83,7 @@ export function previewInput(ctx,template,faceOnly=false){
     // The foot solver needs the neutral DNA axes and the reference weights.
     // Slice the tables because they can share an entire archive buffer.
     for(const k of ['offsets','jointIds','weights'])body[k]=root[k].slice()
+    if(root.nailBeds?.toes)body.nailBeds={toes:root.nailBeds.toes}
     state.digits=template==='Footsie'?footMotionInputs(s.digits):s.digits
     model.seated=!!m.seated
     model.digits=state.digits

@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {beds} from '../../src/extremities/nails.js'
+import {beds,nailBeds} from '../../src/epic/digits.js'
 import {digitControls,fingers,controlsFor} from '../../src/extremities/controls.js'
 import {fingerBeds} from '../../src/extremities/finger-nail-fit.js'
 import {fingerPlate} from '../../src/extremities/finger-nail-plate.js'
@@ -37,7 +37,7 @@ function fixture(ids=fingers){
   anchor.push(.11,.01,.02)
   nailMask.push(.6)
   const rest=Float32Array.from(anchor)
-  const body={engine:'epic',jointNames,jointBase,jointRotation,offsets,jointIds,anchor:rest,nailMask,triangles}
+  const body={nailBeds,engine:'epic',jointNames,jointBase,jointRotation,offsets,jointIds,anchor:rest,nailMask,triangles}
   const mesh=new T.Mesh()
   const features=new T.Float32BufferAttribute(new Float32Array(4*nailMask.length),4)
   nailMask.forEach((v,i)=>features.setW(i,v))
@@ -119,7 +119,7 @@ test('fingernails stay opt-in, respect an explicit zero and restore only their o
   assert.equal(features.array.at(-1),before.at(-1))
   assert.equal(sync(enabled,{shade:'wire'}),undefined)
   assert.deepEqual(features.array,before)
-  body.engine='other'
+  delete body.nailBeds
   assert.equal(sync(enabled),undefined)
   assert.equal(mesh.children.length,0)
 })

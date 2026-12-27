@@ -1,7 +1,6 @@
 import {Matrix3,Matrix4,Quaternion,Vector3} from 'three'
-import {beds} from './nails.js'
+import {createNailMask} from './nails.js'
 import {bedTriangles,bedHeight} from './nail-bed.js'
-import {fingers} from './controls.js'
 
 const registrations=new WeakMap()
 const newFrame=()=>({origin:new Vector3(),x:new Vector3(),y:new Vector3(),z:new Vector3(),basis:new Matrix4()})
@@ -11,13 +10,12 @@ const newFrame=()=>({origin:new Vector3(),x:new Vector3(),y:new Vector3(),z:new 
 // Exclude the hooked end of the pad from the frame, but keep it for contact.
 export function fingerBeds(body){
   if(registrations.has(body))return registrations.get(body)
-  const {jointNames,jointIds,offsets,jointRotation,jointBase,anchor,nailMask}=body
+  const {jointNames,jointIds,offsets,jointRotation,jointBase,anchor,nailMask=createNailMask(body)}=body
   const maps=new Map()
-  for(const side of ['left','right'])for(const id of fingers){
-    const sign=side==='left'?1:-1,name=id+'_03'
-    const jointName=name+(sign===1?'_l':'_r'),joint=jointNames.indexOf(jointName)
+  for(const {side,id,jointName,bed} of body.nailBeds?.fingers??[]){
+    const sign=side==='left'?1:-1,joint=jointNames.indexOf(jointName)
     if(joint<0)continue
-    maps.set(joint,{side,id,sign,joint,jointName,jointRotation,bed:beds[name],indices:[],mask:[],samples:[]})
+    maps.set(joint,{side,id,sign,joint,jointName,jointRotation,bed,indices:[],mask:[],samples:[]})
   }
   const v=new Vector3()
   for(let i=0;i<nailMask.length;i++)maps.get(jointIds[offsets[i]])?.indices.push(i)
